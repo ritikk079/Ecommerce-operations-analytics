@@ -1,6 +1,6 @@
 SELECT 
   CASE 
-    WHEN julianday(o.order_delivered_customer_date) > julianday(o.order_estimated_delivery_date) THEN 'Late'
+    WHEN date(o.order_delivered_customer_date) > date(o.order_estimated_delivery_date) THEN 'Late'
     ELSE 'On time or early'
   END AS delivery_status,
   COUNT(r.review_id) AS num_reviews,
