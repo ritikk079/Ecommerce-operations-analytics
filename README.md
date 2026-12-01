@@ -65,5 +65,5 @@ Note: The Power BI file (dashboard.pbix) exceeds GitHub's 25MB web upload limit 
 
 ## Author
 
-**Ritik Kumar** — Data Analyst
+**Ritik Kumar** — Junior Data Analyst
 [LinkedIn](https://linkedin.com/in/ritik-kumar-229857364) | [GitHub](https://github.com/ritikk079)
