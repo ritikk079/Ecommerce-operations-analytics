@@ -26,7 +26,7 @@ E-commerce operations teams need to understand where revenue comes from, whether
 ## Approach
 
 1. **Data validation** — checked row counts, null rates, duplicate keys, and join integrity across all 9 tables before analysis. Caught and fixed a table with a duplicated import (customers table had ~12x too many rows) and several tables that had imported without proper headers.
-2. **SQL analysis** — wrote 4 business-question queries plus validation checks covering revenue, logistics, customer satisfaction, and payments (see `/sql`).
+2. **SQL analysis** — wrote 4 business-question queries covering revenue, logistics, customer satisfaction, and payments, plus data validation checks and a monthly revenue trend using a CTE and window functions (see `/sql`).
 3. **Dashboard** — rebuilt the same analysis visually in Power BI, including a relational data model connecting all 7 core tables.
 
 ## Key Insights
@@ -49,7 +49,8 @@ ecommerce-analytics/
 │   ├── 01_top_categories.sql
 │   ├── 02_delivery_delay_by_state.sql
 │   ├── 03_review_score_vs_delivery.sql
-│   └── 04_payment_methods.sql
+│   ├── 04_payment_methods.sql
+│   └── 05_monthly_revenue_trend.sql
 ├── Screenshots/
 │   └── dashboard_overview.png
 ├── dashboard.pbix           # Power BI file
