@@ -6,7 +6,7 @@ A SQL + Power BI analysis of a Brazilian e-commerce marketplace (Olist), focused
 
 ## Business Problem
 
-E-commerce operations teams need to understand where revenue comes from, whether logistics performance is meeting customer expectations, and how operational issues (like late deliveries) impact customer satisfaction. This project answers four core questions using SQL for analysis and Power BI for visualization:
+E-commerce operations teams need to understand where revenue comes from, whether logistics performance is meeting customer expectations, and how operational issues (like late deliveries) relate to customer satisfaction. This project answers four core questions using SQL for analysis and Power BI for visualization:
 
 1. Which product categories drive the most revenue?
 2. How does delivery performance vary by region?
@@ -19,15 +19,15 @@ E-commerce operations teams need to understand where revenue comes from, whether
 
 ## Tools
 
-- **SQL (SQLite)** — data cleaning, validation, and exploratory analysis
+- **SQL (SQLite)** — data validation and exploratory analysis
 - **Power BI Desktop** — dashboard and data modeling
 - **DB Browser for SQLite** — database management
 
 ## Approach
 
-1. **Data validation** — checked row counts, null rates, duplicate keys, and join integrity across all 9 tables before analysis.
+1. **Data validation** — checked row counts for all 9 tables, plus duplicate keys, join integrity and missing delivery dates for the core order tables (see `sql/00_data_validation.sql`).
 2. **SQL analysis** — wrote 4 business-question queries covering revenue, logistics, customer satisfaction, and payments, plus data validation checks and a monthly revenue trend using a CTE and window functions (see `/sql`).
-3. **Dashboard** — rebuilt the same analysis visually in Power BI, including a relational data model connecting all 7 core tables.
+3. **Dashboard** — rebuilt the same analysis visually in Power BI, including a relational data model with 7 core tables.
 
 ## Key Insights
 
@@ -42,8 +42,7 @@ E-commerce operations teams need to understand where revenue comes from, whether
 ## Repository Structure
 
 ```
-ecommerce-analytics/
-├── data/                    # Raw Olist CSV files (not included — download from Kaggle)
+Ecommerce-operations-analytics/
 ├── sql/
 │   ├── 00_data_validation.sql
 │   ├── 01_top_categories.sql
@@ -53,18 +52,16 @@ ecommerce-analytics/
 │   └── 05_monthly_revenue_trend.sql
 ├── Screenshots/
 │   └── dashboard_overview.png
-├── dashboard.pbix           # Power BI file
-(see note below )
 └── README.md
 ```
 Note: The Power BI file (dashboard.pbix) exceeds GitHub's 25MB web upload limit and isn't included in this repo. Happy to share it directly on request.
 
 ## How to Reproduce
 
-1. Download the [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and place the CSVs in `/data`
+1. Download the [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) CSVs (not included in this repo)
 2. Import the CSVs into a SQLite database using DB Browser for SQLite
 3. Run the queries in `/sql` to reproduce the analysis
-4. Open `dashboard.pbix` in Power BI Desktop to explore the interactive dashboard
+4. To explore the dashboard in Power BI Desktop, request `dashboard.pbix` (see note above)
 
 ## Author
 
