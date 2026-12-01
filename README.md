@@ -2,8 +2,7 @@
 
 A SQL + Power BI analysis of a Brazilian e-commerce marketplace (Olist), focused on the kind of operational questions a Data Analyst is actually asked to answer: revenue drivers, delivery performance, customer satisfaction, and payment behavior.
 
-![Dashboard Overview](<img width="1602" height="918" alt="Screenshot 2026-12-01 020818" src="https://github.com/user-attachments/assets/169f3995-9747-46e6-b070-6c45da9f5ef1" />
-)
+![Dashboard Overview](<img width="1602" height="918" alt="Screenshot 2026-12-01 020818" src="https://github.com/user-attachments/assets/169f3995-9747-46e6-b070-6c45da9f5ef1" />)
 
 ## Business Problem
 
