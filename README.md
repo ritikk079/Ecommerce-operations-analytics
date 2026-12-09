@@ -45,7 +45,23 @@ The model has 7 tables and 6 relationships. Orders sit in the middle: each order
 
 ![Data model](Screenshots/data_model.png)
 
-There are no DAX measures. The cards and charts use standard aggregations (sum, count, average). The delivery analysis uses two calculated columns on the orders table:
+The five cards at the top use DAX measures:
+
+```dax
+Total Revenue = SUM(olist_order_items_dataset[price])
+Total Orders = DISTINCTCOUNT(olist_orders_dataset[order_id])
+Avg Order Value = DIVIDE([Total Revenue], DISTINCTCOUNT(olist_order_items_dataset[order_id]))
+Avg Review Score = AVERAGE(olist_order_reviews_dataset[review_score])
+Late Delivery % =
+DIVIDE(
+    CALCULATE(COUNTROWS(olist_orders_dataset), olist_orders_dataset[DelayDays] > 0),
+    CALCULATE(COUNTROWS(olist_orders_dataset), NOT ISBLANK(olist_orders_dataset[order_delivered_customer_date]))
+)
+```
+
+Revenue is the sum of item prices, without freight. Average order value divides it by the 98,666 orders that have items, which gives R$137.75. Late Delivery % counts delivered orders that arrived after the estimated date: 6,535 of 96,476, or 6.77%. All five match the same figures computed in SQL on the SQLite database.
+
+The charts use standard aggregations (sum, count, average). The delivery analysis also uses two calculated columns on the orders table:
 
 ```dax
 DelayDays = DATEDIFF(olist_orders_dataset[order_estimated_delivery_date], olist_orders_dataset[order_delivered_customer_date], DAY)
