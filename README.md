@@ -39,6 +39,24 @@ E-commerce operations teams need to understand where revenue comes from, whether
 
 **4. Credit card dominates payments** (74% of all transactions) and is the only method customers commonly split into installments (avg. 3.5), while boleto, debit card, and vouchers are almost always paid in full upfront.
 
+## Data Model and DAX
+
+The model has 7 tables and 6 relationships. Orders sit in the middle: each order belongs to one customer and has many items, payments and reviews. Products link to order items, and the category translation table gives the English category names.
+
+![Data model](Screenshots/data_model.png)
+
+There are no DAX measures. The cards and charts use standard aggregations (sum, count, average). The delivery analysis uses two calculated columns on the orders table:
+
+```dax
+DelayDays = DATEDIFF(olist_orders_dataset[order_estimated_delivery_date], olist_orders_dataset[order_delivered_customer_date], DAY)
+DeliveryStatus = IF(olist_orders_dataset[DelayDays] > 0, "Late", "On time or early")
+```
+
+`DelayDays` is negative when an order arrived before the estimated date. `DeliveryStatus` splits orders into the two groups compared in the review-score chart.
+
+![DelayDays calculated column](Screenshots/dax_delay_days.png)
+![DeliveryStatus calculated column](Screenshots/dax_delivery_status.png)
+
 ## Repository Structure
 
 ```
@@ -51,17 +69,21 @@ Ecommerce-operations-analytics/
 │   ├── 04_payment_methods.sql
 │   └── 05_monthly_revenue_trend.sql
 ├── Screenshots/
-│   └── dashboard_overview.png
+│   ├── dashboard_overview.png
+│   ├── data_model.png
+│   ├── dax_delay_days.png
+│   └── dax_delivery_status.png
+├── dashboard.pbix
 └── README.md
 ```
-Note: The Power BI file (dashboard.pbix) exceeds GitHub's 25MB web upload limit and isn't included in this repo. Happy to share it directly on request.
+The Power BI file `dashboard.pbix` (36 MB) contains the imported Olist data, so it opens without the CSVs.
 
 ## How to Reproduce
 
 1. Download the [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) CSVs (not included in this repo)
 2. Import the CSVs into a SQLite database using DB Browser for SQLite
 3. Run the queries in `/sql` to reproduce the analysis
-4. To explore the dashboard in Power BI Desktop, request `dashboard.pbix` (see note above)
+4. Open `dashboard.pbix` in Power BI Desktop to explore the dashboard.
 
 ## Author
 
