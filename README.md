@@ -65,10 +65,10 @@ The charts use standard aggregations (sum, count, average). The delivery analysi
 
 ```dax
 DelayDays = DATEDIFF(olist_orders_dataset[order_estimated_delivery_date], olist_orders_dataset[order_delivered_customer_date], DAY)
-DeliveryStatus = IF(olist_orders_dataset[DelayDays] > 0, "Late", "On time or early")
+DeliveryStatus = IF(ISBLANK(olist_orders_dataset[DelayDays]), "Not delivered", IF(olist_orders_dataset[DelayDays] > 0, "Late", "On time or early"))
 ```
 
-`DelayDays` is negative when an order arrived before the estimated date. `DeliveryStatus` splits orders into the two groups compared in the review-score chart.
+`DelayDays` is negative when an order arrived before the estimated date. `DeliveryStatus` labels orders with no delivery date (2,965 of 99,441) as "Not delivered". The review-score chart leaves them out and compares the other two groups: on-time or early orders average 4.29 and late orders 2.27, the same as the SQL query.
 
 ![DelayDays calculated column](Screenshots/dax_delay_days.png)
 ![DeliveryStatus calculated column](Screenshots/dax_delivery_status.png)
