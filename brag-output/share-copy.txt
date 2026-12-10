@@ -1,0 +1,5 @@
+What happens to the review when an order arrives late? I checked about 100,000 Olist orders in SQL and Power BI.
+
+Late orders were rated 2.27 out of 5 on average, against 4.29 for on-time or early ones. That is a correlation and does not show the cause.
+
+github.com/ritikk079/Ecommerce-operations-analytics

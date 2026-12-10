@@ -1,5 +1,7 @@
 # E-Commerce Operations Analytics — Olist Dataset
 
+**[Watch the launch video](https://ritikk079.github.io/assets/video/olist.mp4)**
+
 A SQL + Power BI analysis of a Brazilian e-commerce marketplace (Olist), focused on the kind of operational questions a Data Analyst is actually asked to answer: revenue drivers, delivery performance, customer satisfaction, and payment behavior.
 
 ![Dashboard Overview](Screenshots/dashboard_overview.png)
