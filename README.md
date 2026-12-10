@@ -15,6 +15,24 @@ E-commerce operations teams need to understand where revenue comes from, whether
 3. Is delivery performance related to customer satisfaction?
 4. How do customers prefer to pay?
 
+## Key Insights
+
+**1. Health & Beauty and Watches & Gifts lead in revenue**, but with very different order profiles — Watches & Gifts generates nearly as much revenue (R$1.2M) with 36% fewer orders than Health & Beauty, suggesting a materially higher average order value.
+
+**2. Late deliveries are concentrated in some states.** Every state arrives early on average (8.7 to 20.7 days ahead of the estimate), but the average hides the late orders. The late share runs from 2.8% (AM) to 21.4% (AL). Rio de Janeiro matters most among the large states: 12.1% of 12,353 delivered orders were late, against 4.5% in São Paulo (see `sql/02_delivery_delay_by_state.sql`).
+
+**3. Late delivery is strongly associated with lower customer satisfaction.** Orders delivered late score an average of **2.27/5** in reviews, compared to **4.29/5** for on-time or early orders — 47% lower, with late orders making up roughly 7% of all delivered orders. An order counts as late when its delivery date is after the estimated date (calendar dates, not timestamps). This is a correlation and does not establish cause.
+
+**4. Credit card dominates payments** (74% of all transactions) and is the only method customers commonly split into installments (avg. 3.5), while boleto, debit card, and vouchers are almost always paid in full upfront.
+
+## Recommendations
+
+These are next checks to run. The data does not prove that any of them will work.
+
+- **Start with Rio de Janeiro.** It combines a high late share with many orders. Compare its delivery estimates and carrier times with São Paulo.
+- **Review the delivery estimate in AL, MA and SE**, where 15% to 21% of orders were late.
+- **Track late share, not only average days.** The averages look good even where many orders miss the estimated date.
+
 ## Dataset
 
 [Olist Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) — ~100,000 real orders placed on the Olist marketplace between 2016-2018, spanning customers, orders, order items, payments, reviews, products, and sellers across 9 linked tables.
@@ -30,16 +48,6 @@ E-commerce operations teams need to understand where revenue comes from, whether
 1. **Data validation** — checked row counts for all 9 tables, plus duplicate keys, join integrity and missing delivery dates for the core order tables (see `sql/00_data_validation.sql`).
 2. **SQL analysis** — wrote 4 business-question queries covering revenue, logistics, customer satisfaction, and payments, plus data validation checks and a monthly revenue trend using a CTE and window functions (see `/sql`).
 3. **Dashboard** — rebuilt the same analysis visually in Power BI, including a relational data model with 7 core tables.
-
-## Key Insights
-
-**1. Health & Beauty and Watches & Gifts lead in revenue**, but with very different order profiles — Watches & Gifts generates nearly as much revenue (R$1.2M) with 36% fewer orders than Health & Beauty, suggesting a materially higher average order value.
-
-**2. Deliveries consistently arrive early, not late** — every single state in the dataset shows a *negative* average delay (8.7 to 20.7 days ahead of the estimated delivery date). This is consistent with conservative delivery estimates. State averages hide individual late orders, and the states with the largest values have few orders.
-
-**3. Late delivery is strongly associated with lower customer satisfaction.** Orders delivered late score an average of **2.27/5** in reviews, compared to **4.29/5** for on-time or early orders — 47% lower, with late orders making up roughly 7% of all delivered orders. An order counts as late when its delivery date is after the estimated date (calendar dates, not timestamps). This is a correlation and does not establish cause.
-
-**4. Credit card dominates payments** (74% of all transactions) and is the only method customers commonly split into installments (avg. 3.5), while boleto, debit card, and vouchers are almost always paid in full upfront.
 
 ## Data Model and DAX
 
@@ -61,7 +69,7 @@ DIVIDE(
 )
 ```
 
-Revenue is the sum of item prices, without freight. Average order value divides it by the 98,666 orders that have items, which gives R$137.75. Late Delivery % counts delivered orders that arrived after the estimated date: 6,535 of 96,476, or 6.77%. All five match the same figures computed in SQL on the SQLite database.
+Revenue is the sum of item prices, without freight, for orders in every status. The monthly trend query counts delivered orders only, so its total is lower. Average order value divides it by the 98,666 orders that have items, which gives R$137.75. Late Delivery % counts delivered orders that arrived after the estimated date: 6,535 of 96,476, or 6.77%. All five match the same figures computed in SQL on the SQLite database.
 
 The charts use standard aggregations (sum, count, average). The delivery analysis also uses two calculated columns on the orders table:
 
