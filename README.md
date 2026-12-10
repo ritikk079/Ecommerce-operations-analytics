@@ -113,5 +113,5 @@ The Power BI file `dashboard.pbix` (36 MB) contains the imported Olist data, so 
 
 ## Author
 
-**Ritik Kumar** — Junior Data Analyst
+**Ritik Kumar** — Data Analyst
 [LinkedIn](https://linkedin.com/in/ritik-kumar-229857364) | [GitHub](https://github.com/ritikk079)
